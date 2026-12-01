@@ -133,6 +133,31 @@ a {
   outline-offset: 2px;
 }
 
+#motion-controls {
+  max-width: 360px;
+  margin: 0.75rem auto;
+  text-align: center;
+}
+
+#motion-toggle {
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  font: inherit;
+}
+
+#motion-toggle[aria-pressed="true"] {
+  background: #e7f1fa;
+}
+
+#motion-status {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+#motion-status:not(:empty) {
+  margin-top: 0.5rem;
+}
+
 #profile-dialog {
   max-width: calc(100% - 2rem);
   padding: 0;

@@ -4,7 +4,15 @@ const dialog = document.querySelector('#profile-dialog');
 const profileLink = dialog.querySelector('#profile-link');
 const hotspots = scene.querySelectorAll('area');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const touchInput = matchMedia('(hover: none)');
+const touchInput = matchMedia('(any-pointer: coarse)');
+const motionControls = document.querySelector('#motion-controls');
+const motionToggle = document.querySelector('#motion-toggle');
+const motionStatus = document.querySelector('#motion-status');
+const needsMotionPermission = typeof window.DeviceMotionEvent?.requestPermission === 'function';
+
+let motionEnabled = !needsMotionPermission;
+let motionPermissionGranted = false;
+let motionPermissionPending = false;
 
 let dialogTrigger;
 if (typeof dialog.showModal === 'function') {
@@ -85,7 +93,7 @@ document.addEventListener('pointermove', (event) => {
 });
 
 window.addEventListener('devicemotion', (event) => {
-  if (!touchInput.matches || reducedMotion.matches || dialog.open) {
+  if (!motionEnabled || !touchInput.matches || reducedMotion.matches || dialog.open) {
     return;
   }
 
@@ -101,8 +109,56 @@ window.addEventListener('devicemotion', (event) => {
   }
 });
 
+function updateMotionControls() {
+  motionControls.hidden = !needsMotionPermission || !window.isSecureContext ||
+    !touchInput.matches || reducedMotion.matches;
+  motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+}
+
+motionToggle.addEventListener('click', async () => {
+  if (motionControls.hidden || motionPermissionPending) {
+    return;
+  }
+
+  motionStatus.textContent = '';
+  if (motionEnabled) {
+    motionEnabled = false;
+    moveLayers(0, 0);
+    updateMotionControls();
+    return;
+  }
+
+  if (!motionPermissionGranted) {
+    motionPermissionPending = true;
+    motionToggle.setAttribute('aria-busy', 'true');
+    try {
+      // Safari requires calling this API directly from the user's click.
+      motionPermissionGranted = (await window.DeviceMotionEvent.requestPermission()) === 'granted';
+      if (!motionPermissionGranted) {
+        motionStatus.textContent = '端末の傾きの利用が許可されませんでした。';
+        return;
+      }
+    } catch {
+      motionStatus.textContent = '端末の傾きを利用できませんでした。';
+      return;
+    } finally {
+      motionPermissionPending = false;
+      motionToggle.removeAttribute('aria-busy');
+    }
+  }
+
+  motionEnabled = true;
+  if (window.parent !== window) {
+    motionStatus.textContent = '動かない場合は、このページをSafariのタブで直接開いてください。';
+  }
+  updateMotionControls();
+});
+
+updateMotionControls();
+touchInput.addEventListener('change', updateMotionControls);
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) {
     moveLayers(0, 0);
   }
+  updateMotionControls();
 });
