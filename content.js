@@ -1,109 +1,90 @@
-$(document).ready(function() {
-  $('map').imageMapResize();
-  $("#modal-twitter").iziModal();
-  $("#modal-skype").iziModal();
-  $("#modal-pixiv").iziModal();
-  $("#modal-github").iziModal();
-  $("#modal-hatenablog").iziModal();
-  $("#modal-instagram").iziModal();
-  $("#modal-bookshell").iziModal();
+const scene = document.querySelector('#parallax');
+const dialog = document.querySelector('#profile-dialog');
+const profileLink = dialog.querySelector('#profile-link');
+const hotspots = scene.querySelectorAll('area');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const touchInput = matchMedia('(hover: none)');
+
+let dialogTrigger;
+if (typeof dialog.showModal === 'function') {
+  for (const hotspot of hotspots) {
+    hotspot.setAttribute('aria-haspopup', 'dialog');
+    hotspot.addEventListener('click', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+      event.preventDefault();
+      dialogTrigger = hotspot;
+      profileLink.setAttribute('href', hotspot.getAttribute('href'));
+      profileLink.textContent = hotspot.dataset.linkLabel;
+      dialog.setAttribute('aria-label', hotspot.alt);
+      dialog.showModal();
+    });
+  }
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    dialogTrigger?.focus();
+  });
+}
+
+const layers = [...scene.querySelectorAll('[data-z]')].map((element) => {
+  const hotspot = document.getElementById(`${element.classList[0]}area`);
+  return {
+    element,
+    factor: Number(element.dataset.z) / 8000,
+    hotspot,
+    coordinates: hotspot?.coords.split(',').map(Number),
+  };
 });
 
-$(function() {
-  var baseX = $('#parallax').offset().left + 180;
-  var baseY = $('#parallax').offset().top + 120;
-  var layers = $('#parallax').children().map(function(_, layer) {
-    return {
-      $: $(layer),
-      factor: $(layer).data("z") / 8000,
-      baseX: $(layer).position().left,
-      baseY: $(layer).position().top,
-      basecoords: $("#" + layer.className + "area").length ? $("#" + layer.className + "area").attr('coords') : ''
-    };
-  });
-  /*
-  $(document.body).mousemove(function(ev) {
-    $.each(layers, function(_, layer) {
-      var dx = ev.pageX - baseX;
-      var dy = ev.pageY - baseY;
-
-      var $this = $("#" + layer.$[0].className + "area");
-      if (layer.basecoords.length) {
-        var coords = layer.basecoords.split(','),
-        newcoords = new Array(coords.length);
-
-        for (var i = 0; i < newcoords.length; ++i) {
-          if (i % 2 === 0)
-          newcoords[i] = parseInt(+coords[i] + (dx * layer.factor));
-          else
-          newcoords[i] = parseInt(+coords[i] + (dy * layer.factor));
-        }
-        $this.attr('coords', newcoords.toString());
-      }
-      layer.$.css({
-        left: layer.baseX + (dx * layer.factor) + "px",
-        top: layer.baseY + (dy * layer.factor) + "px"
-      });
-    });
-  });
-  */
-  var isSP = navigator.userAgent.search(/(iPhone|iPad|Android)/) !== -1;
-  !isSP && $(document.body).mousemove(function(ev) {
-    var dx = ev.pageX - baseX;
-    var dy = ev.pageY - baseY;
-
-
-
-    $.each(layers, function(_, layer) {
-      var $this = $("#" + layer.$[0].className + "area");
-      if (layer.basecoords.length) {
-        var coords = layer.basecoords.split(','),
-        newcoords = new Array(coords.length);
-
-        for (var i = 0; i < newcoords.length; ++i) {
-          if (i % 2 === 0)
-          newcoords[i] = parseInt(+coords[i] + (dx * layer.factor));
-          else
-          newcoords[i] = parseInt(+coords[i] + (dy * layer.factor));
-        }
-        $this.attr('coords', newcoords.toString());
-      }
-      layer.$.css({
-        left: layer.baseX + (dx * layer.factor) + "px",
-        top: layer.baseY + (dy * layer.factor) + "px"
-      });
-    });
-  });
-
-  isSP && window.addEventListener("devicemotion", function(ev) {
-    if (window.innerHeight>window.innerWidth) {
-    var dy = baseY / 2 + ev.accelerationIncludingGravity.y * 25;
-    var dx = baseX / 2 - ev.accelerationIncludingGravity.x * 25;
-    }else{
-    var dy = baseY / 2 + ev.accelerationIncludingGravity.x * 25;
-    var dx = baseX / 2 + ev.accelerationIncludingGravity.y * 25;
+function moveLayers(dx, dy) {
+  for (const { element, factor, hotspot, coordinates } of layers) {
+    const x = dx * factor;
+    const y = dy * factor;
+    element.style.transform = `translate(${x}px, ${y}px)`;
+    if (hotspot) {
+      // The areas use the same 360 × 240 coordinate system as the artwork.
+      hotspot.coords = coordinates
+        .map((value, index) => Math.round(value + (index % 2 === 0 ? x : y)))
+        .join(',');
     }
+  }
+}
 
+document.addEventListener('pointermove', (event) => {
+  if (event.pointerType !== 'mouse' || reducedMotion.matches || dialog.open) {
+    return;
+  }
 
+  const { left, top, width, height } = scene.getBoundingClientRect();
+  moveLayers(event.clientX - left - width / 2, event.clientY - top - height / 2);
+});
 
-    $.each(layers, function(_, layer) {
-      var $this = $("#" + layer.$[0].className + "area");
-      if (layer.basecoords.length) {
-        var coords = layer.basecoords.split(','),
-        newcoords = new Array(coords.length);
+window.addEventListener('devicemotion', (event) => {
+  if (!touchInput.matches || reducedMotion.matches || dialog.open) {
+    return;
+  }
 
-        for (var i = 0; i < newcoords.length; ++i) {
-          if (i % 2 === 0)
-          newcoords[i] = parseInt(+coords[i] + (dx * layer.factor));
-          else
-          newcoords[i] = parseInt(+coords[i] + (dy * layer.factor));
-        }
-        $this.attr('coords', newcoords.toString());
-      }
-      layer.$.css({
-        left: layer.baseX + (dx * layer.factor) + "px",
-        top: layer.baseY + (dy * layer.factor) + "px"
-      });
-    });
-  });
+  const acceleration = event.accelerationIncludingGravity;
+  if (!Number.isFinite(acceleration?.x) || !Number.isFinite(acceleration?.y)) {
+    return;
+  }
+
+  if (window.innerHeight > window.innerWidth) {
+    moveLayers(-acceleration.x * 25, acceleration.y * 25);
+  } else {
+    moveLayers(acceleration.y * 25, acceleration.x * 25);
+  }
+});
+
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) {
+    moveLayers(0, 0);
+  }
 });
