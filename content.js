@@ -1,4 +1,5 @@
 const scene = document.querySelector('#parallax');
+const artworkWidth = Number(scene.querySelector('img').getAttribute('width'));
 const dialog = document.querySelector('#profile-dialog');
 const profileLink = dialog.querySelector('#profile-link');
 const hotspots = scene.querySelectorAll('area');
@@ -43,27 +44,44 @@ const layers = [...scene.querySelectorAll('[data-z]')].map((element) => {
   };
 });
 
+let sceneScale = 1;
+let motionX = 0;
+let motionY = 0;
+
 function moveLayers(dx, dy) {
+  motionX = dx;
+  motionY = dy;
   for (const { element, factor, hotspot, coordinates } of layers) {
-    const x = dx * factor;
-    const y = dy * factor;
+    const x = dx * factor * sceneScale;
+    const y = dy * factor * sceneScale;
     element.style.transform = `translate(${x}px, ${y}px)`;
     if (hotspot) {
-      // The areas use the same 360 × 240 coordinate system as the artwork.
+      // Image maps use coordinates in the rendered image's CSS pixels.
       hotspot.coords = coordinates
-        .map((value, index) => Math.round(value + (index % 2 === 0 ? x : y)))
+        .map((value, index) => Math.round(value * sceneScale + (index % 2 === 0 ? x : y)))
         .join(',');
     }
   }
 }
 
+function resizeScene() {
+  sceneScale = scene.getBoundingClientRect().width / artworkWidth;
+  moveLayers(motionX, motionY);
+}
+
+resizeScene();
+new ResizeObserver(resizeScene).observe(scene);
+
 document.addEventListener('pointermove', (event) => {
-  if (event.pointerType !== 'mouse' || reducedMotion.matches || dialog.open) {
+  if (event.pointerType !== 'mouse' || reducedMotion.matches || dialog.open || !sceneScale) {
     return;
   }
 
   const { left, top, width, height } = scene.getBoundingClientRect();
-  moveLayers(event.clientX - left - width / 2, event.clientY - top - height / 2);
+  moveLayers(
+    (event.clientX - left - width / 2) / sceneScale,
+    (event.clientY - top - height / 2) / sceneScale,
+  );
 });
 
 window.addEventListener('devicemotion', (event) => {

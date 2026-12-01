@@ -2,16 +2,13 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,height=device-height, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
   <script src="content.js" defer></script>
   <title>sytkm</title>
 </head>
 <body>
-  <div id="pad"></div>
-  <div id="content">
-  <div id="parallax">
+  <main id="parallax">
     <div class="bg" data-z="-600"></div>
     <div class="bookshell" data-z="-550"></div>
     <div class="instagram" data-z="-540"></div>
@@ -22,19 +19,17 @@
     <div class="hatenablog" data-z="-470"></div>
     <div class="skype" data-z="-300"></div>
     <div class="twitter" data-z="-100"></div>
-      <img src="./make/prof_0000_result.png" usemap="#ImageMap" alt="リンクを選べるドット絵の部屋" width="360" height="240" />
-      <map name="ImageMap">
-        <area shape="poly" coords="101,87,110,89,120,84,132,87,139,105,149,108,174,104,173,116,166,122,137,129,122,124,116,112,101,108,87,93,87,91,95,84" href="https://twitter.com/sytkm" alt="Twitter" data-link-label="twitter:sytkm" id="twitterarea">
-        <area shape="poly" coords="204,104,254,103,254,138,233,136,233,143,241,152,231,156,183,146,194,142,210,145,211,143,217,140,222,140,222,137,204,134,205,133" href="https://github.com/sytkm" alt="GitHub" data-link-label="github:sytkm" id="githubarea">
-        <area shape="poly" coords="234,155,242,148,256,145,276,149,257,160,234,155" href="https://www.pixiv.net/member.php?id=3433705" alt="pixiv" data-link-label="pixiv:3433705" id="pixivarea">
-        <area shape="poly" coords="160,139,181,130,205,138,178,145,160,140" href="http://sytkm.hatenablog.com/" alt="はてなブログ" data-link-label="hatenablog:sytkm" id="hatenablogarea">
-        <area shape="poly" coords="286,143,294,139,306,141,315,150,309,155,311,158,308,163,300,168,283,161,278,154,279,152,283,150,286,146,285,147" href="skype:tletur?call" alt="Skype" data-link-label="skype:tletur" id="skypearea">
-        <area shape="poly" coords="44,74,100,81,100,99,82,99,81,106,45,105,45,105" href="https://www.instagram.com/sytkm/" alt="Instagram" data-link-label="instagram:sytkm" id="instagramarea">
-        <area shape="poly" coords="105,68,115,63,153,72,153,163,115,174,105,168,105,168" href="https://booklog.jp/users/sytkm" alt="Booklog" data-link-label="Booklog:sytkm" id="bookshellarea">
-      </map>
-  </div>
-  </div>
-  <div id="fot"></div>
+    <img src="./make/prof_0000_result.png" usemap="#ImageMap" alt="リンクを選べるドット絵の部屋" width="360" height="240">
+    <map name="ImageMap">
+      <area shape="poly" coords="101,87,110,89,120,84,132,87,139,105,149,108,174,104,173,116,166,122,137,129,122,124,116,112,101,108,87,93,87,91,95,84" href="https://twitter.com/sytkm" alt="Twitter" data-link-label="twitter:sytkm" id="twitterarea">
+      <area shape="poly" coords="204,104,254,103,254,138,233,136,233,143,241,152,231,156,183,146,194,142,210,145,211,143,217,140,222,140,222,137,204,134,205,133" href="https://github.com/sytkm" alt="GitHub" data-link-label="github:sytkm" id="githubarea">
+      <area shape="poly" coords="234,155,242,148,256,145,276,149,257,160,234,155" href="https://www.pixiv.net/member.php?id=3433705" alt="pixiv" data-link-label="pixiv:3433705" id="pixivarea">
+      <area shape="poly" coords="160,139,181,130,205,138,178,145,160,140" href="http://sytkm.hatenablog.com/" alt="はてなブログ" data-link-label="hatenablog:sytkm" id="hatenablogarea">
+      <area shape="poly" coords="286,143,294,139,306,141,315,150,309,155,311,158,308,163,300,168,283,161,278,154,279,152,283,150,286,146,285,147" href="skype:tletur?call" alt="Skype" data-link-label="skype:tletur" id="skypearea">
+      <area shape="poly" coords="44,74,100,81,100,99,82,99,81,106,45,105,45,105" href="https://www.instagram.com/sytkm/" alt="Instagram" data-link-label="instagram:sytkm" id="instagramarea">
+      <area shape="poly" coords="105,68,115,63,153,72,153,163,115,174,105,168,105,168" href="https://booklog.jp/users/sytkm" alt="Booklog" data-link-label="Booklog:sytkm" id="bookshellarea">
+    </map>
+  </main>
 
   <dialog id="profile-dialog">
     <form method="dialog">

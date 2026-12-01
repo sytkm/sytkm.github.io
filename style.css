@@ -1,138 +1,130 @@
-/* div#pad {margin: 0 auto;width: 360px;height: 200px;} */
-
-/* div#fot {margin: 0 auto;width: 360px;height: 200px;} */
-/*
-box-sizing:border-box;
-}
-*/
-
 @font-face {
   font-family: '3x3 dot font';
-  src:url('./3x3dot_font.ttf') format('truetype');
+  src: url('./3x3dot_font.ttf') format('truetype');
 }
 
-a{
+body {
+  overflow-x: clip;
+}
+
+a {
   font-family: '3x3 dot font';
 }
-div#parallax {
+
+#parallax {
   margin: 0 auto;
   position: relative;
-  width: 360px;
-  height: 240px;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 360 / 240;
 }
 
-html,body{
-  height: 90%;
-  /*width: 90%;*/
-  margin: 0,auto;
-}
-
-div#parallax div {
+#parallax [data-z] {
   position: absolute;
-  display: block;
-  overflow: hidden;
+  left: calc(var(--x) * 100% / 360);
+  top: calc(var(--y) * 100% / 240);
+  width: calc(var(--width) * 100% / 360);
+  height: calc(var(--height) * 100% / 240);
   image-rendering: pixelated;
   background-size: contain;
 }
 
-div#parallax div.bg {
-  left: 0px;
-  top: 0px;
-  width: 360px;
-  height: 240px;
+#parallax .bg {
+  --x: 0;
+  --y: 0;
+  --width: 360;
+  --height: 240;
   background-image: url("./make/prof_012_result.png");
   z-index: 1;
 }
 
-div#parallax div.bookshell {
-  left: 105px;
-  top: 60px;
-  width: 51px;
-  height: 115px;
+#parallax .bookshell {
+  --x: 105;
+  --y: 60;
+  --width: 51;
+  --height: 115;
   background-image: url("./make/prof_010_result.png");
   z-index: 2;
 }
 
-div#parallax div.instagram {
-  left: 45px;
-  top: 75px;
-  width: 56px;
-  height: 30px;
+#parallax .instagram {
+  --x: 45;
+  --y: 75;
+  --width: 56;
+  --height: 30;
   background-image: url("./make/prof_011_result.png");
   z-index: 3;
 }
 
-div#parallax div.github {
-  left: 180px;
-  top: 100px;
-  width: 76px;
-  height: 55px;
+#parallax .github {
+  --x: 180;
+  --y: 100;
+  --width: 76;
+  --height: 55;
   background-image: url("./make/prof_001_result.png");
   z-index: 4;
 }
 
-div#parallax div.pixiv {
-  left: 235px;
-  top: 145px;
-  width: 41px;
-  height: 20px;
+#parallax .pixiv {
+  --x: 235;
+  --y: 145;
+  --width: 41;
+  --height: 20;
   background-image: url("./make/prof_002_result.png");
   z-index: 4;
 }
 
-div#parallax div.desk {
-  left: 155px;
-  top: 130px;
-  width: 166px;
-  height: 105px;
+#parallax .desk {
+  --x: 155;
+  --y: 130;
+  --width: 166;
+  --height: 105;
   background-image: url("./make/prof_008_result.png");
   z-index: 2;
 }
 
-div#parallax div.pict {
-  left: 160px;
-  top: 95px;
-  width: 36px;
-  height: 40px;
+#parallax .pict {
+  --x: 160;
+  --y: 95;
+  --width: 36;
+  --height: 40;
   background-image: url("./make/prof_004_result.png");
   z-index: 3;
 }
 
-div#parallax div.hatenablog {
-  left: 160px;
-  top: 130px;
-  width: 46px;
-  height: 15px;
+#parallax .hatenablog {
+  --x: 160;
+  --y: 130;
+  --width: 46;
+  --height: 15;
   background-image: url("./make/prof_003_result.png");
   z-index: 4;
 }
 
-div#parallax div.skype {
-  left: 275px;
-  top: 140px;
-  width: 41px;
-  height: 30px;
+#parallax .skype {
+  --x: 275;
+  --y: 140;
+  --width: 41;
+  --height: 30;
   background-image: url("./make/prof_007_result.png");
   z-index: 4;
 }
 
-div#parallax div.twitter {
-  left: 85px;
-  top: 80px;
-  width: 91px;
-  height: 50px;
+#parallax .twitter {
+  --x: 85;
+  --y: 80;
+  --width: 91;
+  --height: 50;
   background-image: url("./make/prof_000_result.png");
   z-index: 5;
 }
 
-img {
+#parallax img {
   position: absolute;
-  display: block;
-  overflow: hidden;
-  left: 0px;
-  top: 0px;
-  width: 360px;
-  height: 240px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
   z-index: 6;
 }
 
