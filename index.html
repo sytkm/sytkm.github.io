@@ -1,46 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sytkm’s room</title>
+  <meta name="description" content="sytkmの部屋。窓辺や机、棚の小物から、ブログやSNS、ゲームのプロフィールへ。">
   <link rel="stylesheet" href="style.css">
-  <script src="content.js" defer></script>
-  <title>sytkm</title>
+  <script defer src="content.js"></script>
 </head>
-<body>
-  <main id="parallax">
-    <div class="bg" data-z="-600"></div>
-    <div class="bookshell" data-z="-550"></div>
-    <div class="instagram" data-z="-540"></div>
-    <div class="github" data-z="-430"></div>
-    <div class="pixiv" data-z="-360"></div>
-    <div class="desk" data-z="-500"></div>
-    <div class="pict" data-z="-520"></div>
-    <div class="hatenablog" data-z="-470"></div>
-    <div class="skype" data-z="-300"></div>
-    <div class="twitter" data-z="-100"></div>
-    <img src="./make/prof_0000_result.png" usemap="#ImageMap" alt="リンクを選べるドット絵の部屋" width="360" height="240">
-    <map name="ImageMap">
-      <area shape="poly" coords="101,87,110,89,120,84,132,87,139,105,149,108,174,104,173,116,166,122,137,129,122,124,116,112,101,108,87,93,87,91,95,84" href="https://twitter.com/sytkm" alt="Twitter" data-link-label="twitter:sytkm" id="twitterarea">
-      <area shape="poly" coords="204,104,254,103,254,138,233,136,233,143,241,152,231,156,183,146,194,142,210,145,211,143,217,140,222,140,222,137,204,134,205,133" href="https://github.com/sytkm" alt="GitHub" data-link-label="github:sytkm" id="githubarea">
-      <area shape="poly" coords="234,155,242,148,256,145,276,149,257,160,234,155" href="https://www.pixiv.net/member.php?id=3433705" alt="pixiv" data-link-label="pixiv:3433705" id="pixivarea">
-      <area shape="poly" coords="160,139,181,130,205,138,178,145,160,140" href="http://sytkm.hatenablog.com/" alt="はてなブログ" data-link-label="hatenablog:sytkm" id="hatenablogarea">
-      <area shape="poly" coords="286,143,294,139,306,141,315,150,309,155,311,158,308,163,300,168,283,161,278,154,279,152,283,150,286,146,285,147" href="skype:tletur?call" alt="Skype" data-link-label="skype:tletur" id="skypearea">
-      <area shape="poly" coords="44,74,100,81,100,99,82,99,81,106,45,105,45,105" href="https://www.instagram.com/sytkm/" alt="Instagram" data-link-label="instagram:sytkm" id="instagramarea">
-      <area shape="poly" coords="105,68,115,63,153,72,153,163,115,174,105,168,105,168" href="https://booklog.jp/users/sytkm" alt="Booklog" data-link-label="Booklog:sytkm" id="bookshellarea">
-    </map>
-  </main>
-
-  <div id="motion-controls" hidden>
-    <button id="motion-toggle" type="button" aria-pressed="false">端末の傾きで動かす</button>
-    <p id="motion-status" role="status"></p>
-  </div>
-
-  <dialog id="profile-dialog">
-    <form method="dialog">
-      <a id="profile-link" autofocus></a>
-      <button type="submit">閉じる</button>
-    </form>
-  </dialog>
+<body id="top">
+<main>
+  <header>
+    <h1 lang="en">sytkm’s room</h1>
+    <p>スクロールして、気になる枠をタップ</p>
+  </header>
+  <nav aria-label="部屋のリンク">
+    <section>
+      <h2>窓辺</h2>
+      <a href="https://x.com/sytkm"><span>X</span><small>落ちた鳥</small></a>
+      <a href="https://bsky.app/profile/sytkm.bsky.social"><span>Bluesky</span><small>青い蝶</small></a>
+    </section>
+    <section>
+      <h2>机</h2>
+      <a href="https://sytkm.hatenablog.com"><span>はてなブログ</span><small>ノートと鉛筆</small></a>
+      <a href="https://github.com/sytkm"><span>GitHub</span><small>パソコン</small></a>
+    </section>
+    <section>
+      <h2>ゲーム棚</h2>
+      <a href="https://boardgamegeek.com/profile/sytkm"><span>BGG</span><small>ボードゲーム</small></a>
+      <a href="https://plsdb.com/share/profile/sytkm/?img=a4825a3e8faf28f9"><span>Pulse</span><small>携帯ゲーム機</small></a>
+    </section>
+    <section>
+      <h2>アトリエ</h2>
+      <a href="https://www.pixiv.net/users/3433705"><span>pixiv</span><small>イーゼル</small></a>
+      <a href="https://www.instagram.com/sytkm/"><span>Instagram</span><small>カメラ</small></a>
+    </section>
+  </nav>
+  <footer>
+    <a href="#top">上に戻る</a>
+  </footer>
+</main>
 </body>
 </html>
