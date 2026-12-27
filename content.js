@@ -1,109 +1,75 @@
-$(document).ready(function() {
-  $('map').imageMapResize();
-  $("#modal-twitter").iziModal();
-  $("#modal-skype").iziModal();
-  $("#modal-pixiv").iziModal();
-  $("#modal-github").iziModal();
-  $("#modal-hatenablog").iziModal();
-  $("#modal-instagram").iziModal();
-  $("#modal-bookshell").iziModal();
-});
+imageMapResize();
 
-$(function() {
-  var baseX = $('#parallax').offset().left + 180;
-  var baseY = $('#parallax').offset().top + 120;
-  var layers = $('#parallax').children().map(function(_, layer) {
-    return {
-      $: $(layer),
-      factor: $(layer).data("z") / 8000,
-      baseX: $(layer).position().left,
-      baseY: $(layer).position().top,
-      basecoords: $("#" + layer.className + "area").length ? $("#" + layer.className + "area").attr('coords') : ''
-    };
-  });
-  /*
-  $(document.body).mousemove(function(ev) {
-    $.each(layers, function(_, layer) {
-      var dx = ev.pageX - baseX;
-      var dy = ev.pageY - baseY;
+document.querySelectorAll('area[data-dialog]').forEach(function(trigger) {
+  var dialog = document.querySelector(trigger.dataset.dialog);
 
-      var $this = $("#" + layer.$[0].className + "area");
-      if (layer.basecoords.length) {
-        var coords = layer.basecoords.split(','),
-        newcoords = new Array(coords.length);
-
-        for (var i = 0; i < newcoords.length; ++i) {
-          if (i % 2 === 0)
-          newcoords[i] = parseInt(+coords[i] + (dx * layer.factor));
-          else
-          newcoords[i] = parseInt(+coords[i] + (dy * layer.factor));
-        }
-        $this.attr('coords', newcoords.toString());
-      }
-      layer.$.css({
-        left: layer.baseX + (dx * layer.factor) + "px",
-        top: layer.baseY + (dy * layer.factor) + "px"
-      });
-    });
-  });
-  */
-  var isSP = navigator.userAgent.search(/(iPhone|iPad|Android)/) !== -1;
-  !isSP && $(document.body).mousemove(function(ev) {
-    var dx = ev.pageX - baseX;
-    var dy = ev.pageY - baseY;
-
-
-
-    $.each(layers, function(_, layer) {
-      var $this = $("#" + layer.$[0].className + "area");
-      if (layer.basecoords.length) {
-        var coords = layer.basecoords.split(','),
-        newcoords = new Array(coords.length);
-
-        for (var i = 0; i < newcoords.length; ++i) {
-          if (i % 2 === 0)
-          newcoords[i] = parseInt(+coords[i] + (dx * layer.factor));
-          else
-          newcoords[i] = parseInt(+coords[i] + (dy * layer.factor));
-        }
-        $this.attr('coords', newcoords.toString());
-      }
-      layer.$.css({
-        left: layer.baseX + (dx * layer.factor) + "px",
-        top: layer.baseY + (dy * layer.factor) + "px"
-      });
-    });
+  trigger.addEventListener('click', function(event) {
+    event.preventDefault();
+    dialog.showModal();
   });
 
-  isSP && window.addEventListener("devicemotion", function(ev) {
-    if (window.innerHeight>window.innerWidth) {
-    var dy = baseY / 2 + ev.accelerationIncludingGravity.y * 25;
-    var dx = baseX / 2 - ev.accelerationIncludingGravity.x * 25;
-    }else{
-    var dy = baseY / 2 + ev.accelerationIncludingGravity.x * 25;
-    var dx = baseX / 2 + ev.accelerationIncludingGravity.y * 25;
+  dialog.addEventListener('click', function(event) {
+    if (event.target !== dialog) {
+      return;
     }
 
-
-
-    $.each(layers, function(_, layer) {
-      var $this = $("#" + layer.$[0].className + "area");
-      if (layer.basecoords.length) {
-        var coords = layer.basecoords.split(','),
-        newcoords = new Array(coords.length);
-
-        for (var i = 0; i < newcoords.length; ++i) {
-          if (i % 2 === 0)
-          newcoords[i] = parseInt(+coords[i] + (dx * layer.factor));
-          else
-          newcoords[i] = parseInt(+coords[i] + (dy * layer.factor));
-        }
-        $this.attr('coords', newcoords.toString());
-      }
-      layer.$.css({
-        left: layer.baseX + (dx * layer.factor) + "px",
-        top: layer.baseY + (dy * layer.factor) + "px"
-      });
-    });
+    var bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX >= bounds.right ||
+        event.clientY < bounds.top || event.clientY >= bounds.bottom) {
+      dialog.close();
+    }
   });
 });
+
+var parallax = document.getElementById('parallax');
+var bounds = parallax.getBoundingClientRect();
+var baseX = bounds.left + window.scrollX + 180;
+var baseY = bounds.top + window.scrollY + 120;
+var layers = Array.from(parallax.querySelectorAll('[data-z]'), function(element) {
+  var area = document.getElementById(element.className + 'area');
+  var position = getComputedStyle(element);
+
+  return {
+    element: element,
+    area: area,
+    factor: Number(element.dataset.z) / 8000,
+    baseX: parseFloat(position.left),
+    baseY: parseFloat(position.top),
+    coords: area ? area.coords.split(',').map(Number) : []
+  };
+});
+
+function moveLayers(dx, dy) {
+  layers.forEach(function(layer) {
+    var x = dx * layer.factor;
+    var y = dy * layer.factor;
+
+    if (layer.area) {
+      layer.area.coords = layer.coords.map(function(coord, index) {
+        return Math.trunc(coord + (index % 2 === 0 ? x : y));
+      }).join(',');
+    }
+
+    layer.element.style.left = layer.baseX + x + 'px';
+    layer.element.style.top = layer.baseY + y + 'px';
+  });
+}
+
+if (/(iPhone|iPad|Android)/.test(navigator.userAgent)) {
+  window.addEventListener('devicemotion', function(event) {
+    var gravity = event.accelerationIncludingGravity;
+    if (!gravity || gravity.x === null || gravity.y === null) {
+      return;
+    }
+
+    if (window.innerHeight > window.innerWidth) {
+      moveLayers(baseX / 2 - gravity.x * 25, baseY / 2 + gravity.y * 25);
+    } else {
+      moveLayers(baseX / 2 + gravity.y * 25, baseY / 2 + gravity.x * 25);
+    }
+  });
+} else {
+  document.body.addEventListener('mousemove', function(event) {
+    moveLayers(event.pageX - baseX, event.pageY - baseY);
+  });
+}
